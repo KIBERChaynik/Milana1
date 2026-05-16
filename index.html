@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мангал — Шашлык в Калининграде</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-dark: #0a0a0a;
+  --bg-card: #141414;
+  --bg-card-hover: #1a1a1a;
+  --accent: #d4862a;
+  --accent-light: #e8a44a;
+  --accent-dark: #b06a18;
+  --text-primary: #f5f0eb;
+  --text-secondary: #a09888;
+  --text-muted: #6b6358;
+  --border: #2a2520;
+  --gradient-fire: linear-gradient(135deg, #d4862a, #c0392b);
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--accent-dark); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* Navigation */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  transition: all 0.4s ease;
+  background: transparent;
+}
+
+nav.scrolled {
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.7rem 2rem;
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s;
+  letter-spacing: 0.5px;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-phone {
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 2px;
+  background: var(--text-primary);
+  transition: all 0.3s;
+}
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/13e70d421-773f-405c-a239-ceaf90c93846.png') center/cover no-repeat;
+  filter: brightness(0.3);
+  transform: scale(1.05);
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.05); }
+  to { transform: scale(1.15); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.7) 60%, var(--bg-dark) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  max-width: 800px;
+}
+
+.hero-badge {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  border-radius: 50px;
+  animation: fadeInUp 1s ease 0.2s both;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 1s ease 0.4s both;
+}
+
+.hero h1 .accent { color: var(--accent); }
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+  animation: fadeInUp 1s ease 0.6s both;
+}
+
+.hero-address {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 2.5rem;
+  animation: fadeInUp 1s ease 0.7s both;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeInUp 1s ease 0.8s both;
+}
+
+.btn {
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: var(--gradient-fire);
+  color: white;
+  box-shadow: 0 4px 20px rgba(212,134,42,0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(212,134,42,0.5);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  animation: bounce 2s infinite;
+}
+
+.scroll-indicator svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--text-muted);
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+  40% { transform: translateX(-50%) translateY(-10px); }
+  60% { transform: translateX(-50%) translateY(-5px); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section common */
+section { padding: 6rem 2rem; }
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-label {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.section-desc {
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+}
+
+.container { max-width: 1200px; margin: 0 auto; }
+
+/* Menu Categories */
+.menu-categories {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.cat-btn {
+  padding: 0.7rem 1.5rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.3s;
+  font-family: 'Inter', sans-serif;
+}
+
+.cat-btn:hover, .cat-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* Menu Grid */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+.menu-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.menu-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu-item:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.menu-item-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.menu-item:hover .menu-item-img { transform: scale(1.05); }
+
+.menu-item-img-wrap { overflow: hidden; position: relative; }
+
+.menu-item-weight {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(10,10,10,0.8);
+  color: var(--text-secondary);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+}
+
+.menu-item-body { padding: 1.5rem; }
+
+.menu-item-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.menu-item-desc {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.menu-item-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-item-price {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.menu-item-price span {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.menu-item-weight-tag {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* About / Features */
+.features {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.feature-card {
+  text-align: center;
+  padding: 2rem;
+}
+
+.feature-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.5rem;
+  background: linear-gradient(135deg, rgba(212,134,42,0.15), rgba(212,134,42,0.05));
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+}
+
+.feature-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.7rem;
+}
+
+.feature-desc {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.gallery-item {
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img { transform: scale(1.1); }
+
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(10,10,10,0.6) 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.gallery-item:hover::after { opacity: 1; }
+
+/* Reviews */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+.review-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: all 0.3s;
+}
+
+.review-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.review-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--gradient-fire);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.review-info { flex: 1; }
+
+.review-name {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.review-level {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.review-date {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.review-stars {
+  color: var(--accent);
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+}
+
+.review-text {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.review-text .more {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* Contact */
+.contact {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.contact-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.contact-item {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+}
+
+.contact-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(212,134,42,0.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.2rem;
+}
+
+.contact-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.3rem;
+}
+
+.contact-value {
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.contact-value a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.contact-value a:hover { text-decoration: underline; }
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.hours-table tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.hours-table td {
+  padding: 0.8rem 0;
+  font-size: 0.9rem;
+}
+
+.hours-table td:first-child {
+  color: var(--text-secondary);
+}
+
+.hours-table td:last-child {
+  text-align: right;
+  font-weight: 500;
+}
+
+.hours-table tr.today {
+  color: var(--accent);
+}
+
+.hours-table tr.today td {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.map-container {
+  border-radius: 16px;
+  overflow: hidden;
+  height: 100%;
+  min-height: 400px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: grayscale(0.5) brightness(0.7) contrast(1.2);
+}
+
+/* CTA */
+.cta {
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/16ce6610c-2c16-4c7b-9119-7d96440edcda.png') center/cover no-repeat;
+  filter: brightness(0.15);
+}
+
+.cta .container { position: relative; z-index: 2; }
+
+.cta h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 1rem;
+}
+
+.cta p {
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+/* Footer */
+footer {
+  padding: 3rem 2rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
+
+.footer-copy {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,10,10,0.98);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.mobile-menu.open { display: flex; }
+
+.mobile-menu a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-family: 'Playfair Display', serif;
+  transition: color 0.3s;
+}
+
+.mobile-menu a:hover { color: var(--accent); }
+
+.mobile-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* Animations */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  
+  .menu-grid { grid-template-columns: 1fr; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  
+  section { padding: 4rem 1.2rem; }
+  
+  .footer-inner { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .menu-categories { gap: 0.3rem; }
+  .cat-btn { padding: 0.5rem 1rem; font-size: 0.8rem; }
+}
+
+/* Fire particles */
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  bottom: -10px;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: particleRise 3s ease-out infinite;
+}
+
+@keyframes particleRise {
+  0% { opacity: 0; transform: translateY(0) scale(1); }
+  10% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-200px) scale(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Мангал</a>
+    <div class="nav-links">
+      <a href="#menu">Меню</a>
+      <a href="#about">О нас</a>
+      <a href="#gallery">Фото</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contact">Контакты</a>
+      <a href="tel:+74012640304" class="nav-phone">+7 (4012) 64-03-04</a>
+    </div>
+    <div class="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMobile()">✕</button>
+  <a href="#menu" onclick="toggleMobile()">Меню</a>
+  <a href="#about" onclick="toggleMobile()">О нас</a>
+  <a href="#gallery" onclick="toggleMobile()">Фото</a>
+  <a href="#reviews" onclick="toggleMobile()">Отзывы</a>
+  <a href="#contact" onclick="toggleMobile()">Контакты</a>
+  <a href="tel:+74012640304" onclick="toggleMobile()">+7 (4012) 64-03-04</a>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Калининград</div>
+    <h1>МАН<span class="accent">Г</span>АЛ</h1>
+    <p class="hero-subtitle">Шашлык на древесных углях — сочный, ароматный, настоящий</p>
+    <p class="hero-address"> Космическая ул., 1Б · Калининград</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn btn-primary">Наше меню</a>
+      <a href="tel:+74012640304" class="btn btn-secondary">📞 Позвонить</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+      <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+    </svg>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features" id="about">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Почему мы</div>
+      <h2 class="section-title">Настоящий шашлык</h2>
+      <p class="section-desc">Готовим на древесных углях по классическим рецептам с душой и вниманием к каждой детали</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fade-in">
+        <div class="feature-icon"></div>
+        <h3 class="feature-title">Древесные угли</h3>
+        <p class="feature-desc">Только натуральные древесные угли для неповторимого аромата и вкуса</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">🥩</div>
+        <h3 class="feature-title">Свежее мясо</h3>
+        <p class="feature-desc">Отборные куски мяса каждый день — баранина, свинина, курица, телятина</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">🫓</div>
+        <h3 class="feature-title">Полная подача</h3>
+        <p class="feature-desc">Лаваш, лук с зеленью, помидоры, огурцы, кетчуп и чесночный соус включены</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">🚗</div>
+        <h3 class="feature-title">Доставка</h3>
+        <p class="feature-desc">Доставим горячий шашлык прямо к вашему столу по всему Калининграду</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Menu -->
+<section id="menu">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Откройте для себя</div>
+      <h2 class="section-title">Наше меню</h2>
+      <p class="section-desc">Шашлыки из отборного мяса на древесных углях</p>
+    </div>
+    
+    <div class="menu-categories">
+      <button class="cat-btn active" onclick="filterMenu('all')">Все</button>
+      <button class="cat-btn" onclick="filterMenu('meat')">Мясо</button>
+      <button class="cat-btn" onclick="filterMenu('chicken')">Птица</button>
+      <button class="cat-btn" onclick="filterMenu('fish')">Рыба</button>
+      <button class="cat-btn" onclick="filterMenu('other')">Гарниры</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      <!-- Items will be injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Атмосфера</div>
+      <h2 class="section-title">Фотогалерея</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item fade-in">
+        <img src="https://avatars.mds.yandex.net/get-altay/18108291/2a0000019cede0dc4b3070334056efde4f15/XXXL" alt="Мангал фото" loading="lazy">
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://avatars.mds.yandex.net/get-altay/17649278/2a0000019985080895cc742b5f2ed9ae19ac/XXXL" alt="Шашлык" loading="lazy">
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://avatars.mds.yandex.net/get-altay/12721348/2a00000199d081ae5f1791ae9b8c1cc92efb/XXXL" alt="Мангал Калининград" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" style="background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Отзывы гостей</div>
+      <h2 class="section-title">Что говорят о нас</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-in">
+        <div class="review-header">
+          <div class="review-avatar">ИБ</div>
+          <div class="review-info">
+            <div class="review-name">Игорь Бочарников</div>
+            <div class="review-level">Дегустатор 3 уровня</div>
+          </div>
+          <div class="review-date">4 марта</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">
+          Сегодня заказали здесь себе шашлык на вечер, причем днем зашли узнать актуальные цены, ассортимент и т.д.
+          Нам все рассказали, подсказали, показалось, что… <span class="more" onclick="this.parentElement.innerHTML='Сегодня заказали здесь себе шашлык на вечер, причем днем зашли узнать актуальные цены, ассортимент и т.д. Нам все рассказали, подсказали, показалось, что ребята действительно любят своё дело. Шашлык приехал горячий, сочный, порции щедрые. Рекомендую!'">Ещё</span>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-header">
+          <div class="review-avatar">АС</div>
+          <div class="review-info">
+            <div class="review-name">Анастасия Светличная</div>
+            <div class="review-level">Дегустатор 6 уровня</div>
+          </div>
+          <div class="review-date">26 сентября 2025</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">
+          Заказывали доставку. В городе впервые, знакомых нет, никто не советовал, выбрали сами, что побыстрее и посытнее, так как мы с самолета.
+          Заказали 2 кебаба, 2 картошки фри, и овощи гриль… <span class="more" onclick="this.parentElement.innerHTML='Заказывали доставку. В городе впервые, знакомых нет, никто не советовал, выбрали сами, что побыстрее и посытнее, так как мы с самолета. Заказали 2 кебаба, 2 картошки фри, и овощи гриль. Всё приехало быстро, горячее и очень вкусное. Теперь знаем куда обращаться!'">Ещё</span>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-header">
+          <div class="review-avatar">АА</div>
+          <div class="review-info">
+            <div class="review-name">Alina A.</div>
+            <div class="review-level">Знаток города 4 уровня</div>
+          </div>
+          <div class="review-date">3 мая</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">
+          Пожалуй, самый вкусный шашлык в Калининграде, мясо сочное, в стоимость шашлыка включен лук, много лаваша, 2 соуса, огурцы и помидоры. Готовят быстро, подача очень аккуратная, персонал супер вежливый.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-bg"></div>
+  <div class="container">
+    <h2 class="fade-in">Готовы попробовать?</h2>
+    <p class="fade-in">Закажите шашлык прямо сейчас — доставим горячим!</p>
+    <div class="hero-buttons fade-in">
+      <a href="tel:+74012640304" class="btn btn-primary"> +7 (4012) 64-03-04</a>
+      <a href="#menu" class="btn btn-secondary">Смотреть меню</a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Найти нас</div>
+      <h2 class="section-title">Контакты</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-list">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Адрес</div>
+              <div class="contact-value">Космическая ул., 1Б, 1 этаж<br>Калининград</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Телефон</div>
+              <div class="contact-value"><a href="tel:+74012640304">+7 (4012) 64-03-04</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-label">Время работы</div>
+              <div class="contact-value" style="color: var(--accent); font-weight: 600;">Открыто до 23:00</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: 2rem;">
+          <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 1rem;">График работы</h3>
+          <table class="hours-table" id="hoursTable">
+            <tr data-day="1"><td>Понедельник</td><td>09:00–23:00</td></tr>
+            <tr data-day="2"><td>Вторник</td><td>09:00–23:00</td></tr>
+            <tr data-day="3"><td>Среда</td><td>09:00–23:00</td></tr>
+            <tr data-day="4"><td>Четверг</td><td>09:00–23:00</td></tr>
+            <tr data-day="5"><td>Пятница</td><td>09:00–23:00</td></tr>
+            <tr data-day="6"><td>Суббота</td><td>09:00–23:00</td></tr>
+            <tr data-day="0"><td>Воскресенье</td><td>09:00–23:00</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2356.5!2d20.5200!3d54.7300!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s0x0%3A0x0!5e0!3m2!1sru!2sru!4v1700000000000!5m2!1sru!2sru" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">МАНГАЛ</div>
+    <div class="footer-copy">© 2025 Мангал. Калининград, Космическая ул., 1Б. Все права защищены.</div>
+  </div>
+</footer>
+
+<script>
+// Menu data
+const menuItems = [
+  {
+    name: "Баранья мякоть",
+    price: 950,
+    weight: "400 г",
+    desc: "Сочная баранья мякоть, приготовленная на древесных углях. Подаётся с лавашом, луком с зеленью, помидором, огурцом, кетчупом и чесночным соусом.",
+    category: "meat",
+    img: "https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/13e70d421-773f-405c-a239-ceaf90c93846.png"
+  },
+  {
+    name: "Бедро куриное",
+    price: 430,
+    weight: "400 г",
+    desc: "Бедро куриное без кости со специями, обжарено на древесных углях. Подаётся с лавашом, лук с зеленью, помидор, огурец, кетчуп, чесночный соус. Подача в двух вариациях.",
+    category: "chicken",
+    img: "https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/16ce6610c-2c16-4c7b-9119-7d96440edcda.png"
+  },
+  {
+    name: "Грудка куриная",
+    price: 430,
+    weight: "400 г",
+    desc: "Филе куриное со специями, обжарен на древесных углях. Подаётся с лавашом, лук с зеленью, помидор, огурец, кетчуп, чесночный соус.",
+    category: "chicken",
+    img: "https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/16ce6610c-2c16-4c7b-9119-7d96440edcda.png"
+  },
+  {
+    name: "Корейка баранья",
+    price: 1199,
+    weight: "400 г",
+    desc: "Сочная корейка баранины, приготовленная на древесных углях, с овощами, зеленью и соусами на нежном лаваше — гармония вкуса и аромата.",
+    category: "meat",
+    img: "https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/13e70d421-773f-405c-a239-ceaf90c93846.png"
+  },
+  {
+    name: "Корейка баранья",
+    price: 930,
+    weight: "500 г",
+    desc: "Сочная корейка баранины на углях. Подаётся с лавашом, овощами и соусами.",
+    category: "meat",
+    img: "https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/13e70d421-773f-405c-a239-ceaf90c93846.png"
+  },
+  {
+    name: "Корейка свиная",
+    price: 650,
+    weight: "500 г",
+    desc: "Нежная свиная корейка на древесных углях с овощами и соусами.",
+    category: "meat",
+    img: "https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/13e70d421-773f-405c-a239-ceaf90c93846.png"
+  },
+  {
+    name: "Корейка свиная",
+    price: 590,
+    weight: "700 г",
+    desc: "Щедрая порция свиной корейки на углях — отличный выбор для большой компании.",
+    category: "meat",
+    img: "https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/13e70d421-773f-405c-a239-ceaf90c93846.png"
+  },
+  {
+    name: "Крылышки куриные",
+    price: 490,
+    weight: "500 г",
+    desc: "Хрустящие куриные крылышки на углях с пряными специями.",
+    category: "chicken",
+    img: "https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/16ce6610c-2c16-4c7b-9119-7d96440edcda.png"
+  },
+  {
+    name: "Сердечки куриные",
+    price: 450,
+    weight: "350 г",
+    desc: "Нежные куриные сердечки на углях с овощами и соусами.",
+    category: "chicken",
+    img: "https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/16ce6610c-2c16-4c7b-9119-7d96440edcda.png"
+  },
+  {
+    name: "Рёбра свиные",
+    price: 570,
+    weight: "500 г",
+    desc: "Сочные свиные рёбра на древесных углях с овощами и зеленью.",
+    category: "meat",
+    img: "https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/13e70d421-773f-405c-a239-ceaf90c93846.png"
+  },
+  {
+    name: "Рёбра свиные",
+    price: 550,
+    weight: "500 г",
+    desc: "Свиные рёбра, маринованные в ароматных специях и приготовленные на древесных углях. Прекрасный выбор для обеда или ужина.",
+    category: "meat",
+    img: "https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/13e70d421-773f-405c-a239-ceaf90c93846.png"
+  },
+  {
+    name: "Шейка свиная",
+    price: 610,
+    weight: "400 г",
+    desc: "Шейный карбонад со специями. Обжаривается на древесных углях, подаётся с лавашом и овощами, кетчупом и чесночным соусом.",
+    category: "meat",
+    img: "https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/13e70d421-773f-405c-a239-ceaf90c93846.png"
+  },
+  {
+    name: "Телячья вырезка",
+    price: 930,
+    weight: "400 г",
+    desc: "Нежнейшая телячья вырезка на углях — деликатес для настоящих ценителей мяса.",
+    category: "meat",
+    img: "https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/13e70d421-773f-405c-a239-ceaf90c93846.png"
+  },
+  {
+    name: "Сёмга с овощами гриль",
+    price: 1350,
+    weight: "500 г",
+    desc: "Стейк сёмги с овощами гриль на углях — изысканное блюдо для ценителей.",
+    category: "fish",
+    img: "https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/16ce6610c-2c16-4c7b-9119-7d96440edcda.png"
+  },
+  {
+    name: "Овощи гриль",
+    price: 390,
+    weight: "150 г",
+    desc: "Свежие овощи на гриле — идеальное дополнение к любому шашлыку.",
+    category: "other",
+    img: "https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/16ce6610c-2c16-4c7b-9119-7d96440edcda.png"
+  },
+  {
+    name: "Шампиньоны на углях",
+    price: 350,
+    weight: "150 г",
+    desc: "Ароматные шампиньоны на древесных углях — нежные и сочные.",
+    category: "other",
+    img: "https://image.qwenlm.ai/public_source/950e904b-767c-4f13-8bdd-4374807cd9ee/16ce6610c-2c16-4c7b-9119-7d96440edcda.png"
+  }
+];
+
+// Render menu
+function renderMenu(filter = 'all') {
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = '';
+  
+  const filtered = filter === 'all' ? menuItems : menuItems.filter(item => item.category === filter);
+  
+  filtered.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'menu-item';
+    card.dataset.category = item.category;
+    card.innerHTML = `
+      <div class="menu-item-img-wrap">
+        <img class="menu-item-img" src="${item.img}" alt="${item.name}" loading="lazy">
+        <div class="menu-item-weight">${item.weight}</div>
+      </div>
+      <div class="menu-item-body">
+        <h3 class="menu-item-name">${item.name}</h3>
+        <p class="menu-item-desc">${item.desc}</p>
+        <div class="menu-item-footer">
+          <div class="menu-item-price">${item.price} ₽</div>
+          <div class="menu-item-weight-tag">${item.weight}</div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+    
+    setTimeout(() => card.classList.add('visible'), i * 80);
+  });
+}
+
+function filterMenu(category) {
+  document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+  renderMenu(category);
+}
+
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 50) {
+    nav.classList.add('scrolled');
+  } else {
+    nav.classList.remove('scrolled');
+  }
+});
+
+// Mobile menu
+function toggleMobile() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Intersection Observer for fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Highlight today in hours table
+const today = new Date().getDay();
+const rows = document.querySelectorAll('#hoursTable tr');
+rows.forEach(row => {
+  if (parseInt(row.dataset.day) === today) {
+    row.classList.add('today');
+    const dayCell = row.querySelector('td:first-child');
+    dayCell.textContent += ' (сегодня)';
+  }
+});
+
+// Fire particles
+function createParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 20; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDelay = Math.random() * 3 + 's';
+    particle.style.animationDuration = (2 + Math.random() * 2) + 's';
+    container.appendChild(particle);
+  }
+}
+
+// Init
+renderMenu();
+createParticles();
+</script>
+
+</body>
+</html>
+
